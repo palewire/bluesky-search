@@ -1,0 +1,7 @@
+# Changes to these paths shape what gets published and how it is checked, so a
+# person should always review them.
+* @palewire
+/.github/ @palewire
+/skills/ @palewire
+/AGENTS.md @palewire
+/RELEASING.md @palewire

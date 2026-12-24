@@ -1,0 +1,6 @@
+rules:
+  self-repository:
+    ignore:
+      # The release calls this repository's own CI workflow by relative path,
+      # which GitHub supports everywhere. The suggested "$/" form is newer.
+      - release.yaml

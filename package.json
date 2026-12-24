@@ -1,0 +1,73 @@
+{
+  "name": "@palewire/example-plugin",
+  "version": "0.1.0",
+  "description": "A template plugin with one read-only tool and a bundled skill. Replace this text.",
+  "license": "MIT",
+  "author": {
+    "name": "Ben Welsh",
+    "url": "https://palewi.re"
+  },
+  "type": "module",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/palewire/example-plugin.git"
+  },
+  "files": [
+    "dist",
+    "skills",
+    "assets",
+    "openclaw.plugin.json",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "plugin:build": "npm run build && openclaw plugins build --entry ./dist/index.js",
+    "plugin:check": "npm run build && openclaw plugins build --entry ./dist/index.js --check && openclaw plugins validate --entry ./dist/index.js",
+    "lint": "oxlint --deny-warnings src",
+    "format": "oxfmt src",
+    "format:check": "oxfmt --check src",
+    "test": "vitest run --config ./vitest.config.ts",
+    "coverage": "vitest run --coverage --config ./vitest.config.ts",
+    "check": "npm run lint && npm run format:check && npm run plugin:check && npm run coverage"
+  },
+  "peerDependencies": {
+    "openclaw": ">=2026.12.18"
+  },
+  "dependencies": {
+    "typebox": "^1.1.38"
+  },
+  "devDependencies": {
+    "@vitest/coverage-v8": "^3.2.0",
+    "openclaw": "2026.12.18",
+    "oxfmt": "^0.74.0",
+    "oxlint": "^1.89.0",
+    "typescript": "7.0.2",
+    "vitest": "^3.2.0"
+  },
+  "openclaw": {
+    "extensions": [
+      "./dist/index.js"
+    ],
+    "compat": {
+      "pluginApi": ">=2026.12.18"
+    },
+    "build": {
+      "openclawVersion": "2026.12.18"
+    },
+    "install": {
+      "clawhubSpec": "clawhub:@palewire/example-plugin",
+      "npmSpec": "@palewire/example-plugin",
+      "defaultChoice": "clawhub",
+      "minHostVersion": ">=2026.12.18"
+    }
+  },
+  "homepage": "https://github.com/palewire/example-plugin#readme",
+  "bugs": {
+    "url": "https://github.com/palewire/example-plugin/issues"
+  },
+  "keywords": [
+    "openclaw",
+    "openclaw-plugin"
+  ]
+}

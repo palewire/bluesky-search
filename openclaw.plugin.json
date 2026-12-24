@@ -1,0 +1,47 @@
+{
+  "id": "example-plugin",
+  "name": "Example Plugin",
+  "description": "A template plugin with one read-only tool. Replace this text.",
+  "version": "0.1.0",
+  "configSchema": {
+    "type": "object",
+    "properties": {
+      "apiKey": {
+        "type": "string",
+        "description": "API key. Prefer the EXAMPLE_API_KEY environment variable."
+      }
+    },
+    "additionalProperties": false
+  },
+  "activation": {
+    "onStartup": false
+  },
+  "contracts": {
+    "tools": [
+      "example_lookup"
+    ]
+  },
+  "skills": [
+    "./skills"
+  ],
+  "categories": [
+    "research"
+  ],
+  "recommendedPrompts": [
+    "Look up item abc123 and tell me what it is.",
+    "Check an item by ID, and say if the lookup failed.",
+    "Use the example tool to fetch one item."
+  ],
+  "uiHints": {
+    "apiKey": {
+      "label": "API key",
+      "help": "Prefer the EXAMPLE_API_KEY environment variable.",
+      "sensitive": true
+    }
+  },
+  "toolMetadata": {
+    "example_lookup": {
+      "replaySafe": true
+    }
+  }
+}
