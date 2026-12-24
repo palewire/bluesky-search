@@ -1,6 +1,6 @@
 {
   "name": "@palewire/bluesky-search",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Search Bluesky posts, find who shared an article, and sweep a site for links to it.",
   "license": "MIT",
   "author": {
