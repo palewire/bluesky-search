@@ -38,12 +38,12 @@
     "typebox": "^1.1.38"
   },
   "devDependencies": {
-    "@vitest/coverage-v8": "^3.2.0",
+    "@vitest/coverage-v8": "^5.1.2",
     "openclaw": "2026.12.18",
-    "oxfmt": "^0.74.0",
+    "oxfmt": "^0.83.0",
     "oxlint": "^1.89.0",
     "typescript": "7.0.2",
-    "vitest": "^3.2.0"
+    "vitest": "^5.1.2"
   },
   "openclaw": {
     "extensions": [
