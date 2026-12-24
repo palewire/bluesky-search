@@ -1,25 +1,15 @@
 {
-  "id": "example-plugin",
-  "name": "Example Plugin",
-  "description": "A template plugin with one read-only tool. Replace this text.",
+  "id": "bluesky-search",
+  "name": "Bluesky Search",
+  "description": "Search Bluesky posts, find who shared an article, and sweep a site for links to it.",
   "version": "0.1.0",
   "configSchema": {
     "type": "object",
-    "properties": {
-      "apiKey": {
-        "type": "string",
-        "description": "API key. Prefer the EXAMPLE_API_KEY environment variable."
-      }
-    },
+    "properties": {},
     "additionalProperties": false
   },
   "activation": {
     "onStartup": false
-  },
-  "contracts": {
-    "tools": [
-      "example_lookup"
-    ]
   },
   "skills": [
     "./skills"
@@ -28,19 +18,25 @@
     "research"
   ],
   "recommendedPrompts": [
-    "Look up item abc123 and tell me what it is.",
-    "Check an item by ID, and say if the lookup failed.",
-    "Use the example tool to fetch one item."
+    "Who on Bluesky shared this article?",
+    "Find Bluesky posts that link to example.org since Monday.",
+    "What are people on Bluesky saying about the Fed today?"
   ],
-  "uiHints": {
-    "apiKey": {
-      "label": "API key",
-      "help": "Prefer the EXAMPLE_API_KEY environment variable.",
-      "sensitive": true
-    }
+  "contracts": {
+    "tools": [
+      "bsky_search_posts",
+      "bsky_article_posts",
+      "bsky_site_posts"
+    ]
   },
   "toolMetadata": {
-    "example_lookup": {
+    "bsky_search_posts": {
+      "replaySafe": true
+    },
+    "bsky_article_posts": {
+      "replaySafe": true
+    },
+    "bsky_site_posts": {
       "replaySafe": true
     }
   }

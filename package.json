@@ -1,7 +1,7 @@
 {
-  "name": "@palewire/example-plugin",
+  "name": "@palewire/bluesky-search",
   "version": "0.1.0",
-  "description": "A template plugin with one read-only tool and a bundled skill. Replace this text.",
+  "description": "Search Bluesky posts, find who shared an article, and sweep a site for links to it.",
   "license": "MIT",
   "author": {
     "name": "Ben Welsh",
@@ -10,7 +10,7 @@
   "type": "module",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/palewire/example-plugin.git"
+    "url": "git+https://github.com/palewire/bluesky-search.git"
   },
   "files": [
     "dist",
@@ -56,18 +56,22 @@
       "openclawVersion": "2026.12.18"
     },
     "install": {
-      "clawhubSpec": "clawhub:@palewire/example-plugin",
-      "npmSpec": "@palewire/example-plugin",
+      "clawhubSpec": "clawhub:@palewire/bluesky-search",
+      "npmSpec": "@palewire/bluesky-search",
       "defaultChoice": "clawhub",
       "minHostVersion": ">=2026.12.18"
     }
   },
-  "homepage": "https://github.com/palewire/example-plugin#readme",
+  "homepage": "https://github.com/palewire/bluesky-search#readme",
   "bugs": {
-    "url": "https://github.com/palewire/example-plugin/issues"
+    "url": "https://github.com/palewire/bluesky-search/issues"
   },
   "keywords": [
     "openclaw",
-    "openclaw-plugin"
+    "openclaw-plugin",
+    "bluesky",
+    "atproto",
+    "search",
+    "journalism"
   ]
 }

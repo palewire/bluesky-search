@@ -12,4 +12,11 @@ First release.
 
 ### Added
 
-- `example_lookup`: a read-only example tool. Replace this entry.
+- `bsky_article_posts`: finds Bluesky posts that link to exact articles, ignoring
+  `http` versus `https`, `www.`, tracking parameters and a trailing slash, and
+  flags any post with no matching link.
+- `bsky_search_posts`: searches posts by words, author, site, hashtag, mentions,
+  language and dates, newest first or best match.
+- `bsky_site_posts`: sweeps a site for posts that link to it and match query words
+  since a date.
+- A bundled skill that explains which tool to use and how to read the results.
