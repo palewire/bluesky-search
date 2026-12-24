@@ -6,6 +6,12 @@ All notable changes are recorded here. The format follows
 
 ## [Unreleased]
 
+## [0.1.1]
+
+### Fixed
+
+- A search that stopped at the post limit partway down a short page said `moreResults` was false. It now says true whenever posts were left unread.
+
 ## [0.1.0]
 
 First release.

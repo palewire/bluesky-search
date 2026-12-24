@@ -2,7 +2,7 @@
   "id": "bluesky-search",
   "name": "Bluesky Search",
   "description": "Search Bluesky posts, find who shared an article, and sweep a site for links to it.",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "configSchema": {
     "type": "object",
     "properties": {},

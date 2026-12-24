@@ -166,6 +166,27 @@ describe("findArticlePosts", () => {
         expect(limited.moreResults).toBe(true);
     });
 
+    it("flags more results when the limit stops it partway down a short page", async () => {
+        const { client } = clientWith(
+            json(
+                page([
+                    raw("a", {}, withCard(ARTICLE)),
+                    raw("b", {}, withCard(ARTICLE)),
+                    raw("c", {}, withCard(ARTICLE)),
+                ]),
+            ),
+        );
+        const result = await client.findArticlePosts(ARTICLE, { maxPosts: 2 });
+        expect(result.posts).toHaveLength(2);
+        expect(result.moreResults).toBe(true);
+        const exact = clientWith(
+            json(page([raw("a", {}, withCard(ARTICLE)), raw("b", {}, withCard(ARTICLE))])),
+        );
+        expect((await exact.client.findArticlePosts(ARTICLE, { maxPosts: 2 })).moreResults).toBe(
+            false,
+        );
+    });
+
     it("returns an empty list, not an error, when no one linked it", async () => {
         const { client } = clientWith(json(page([])));
         await expect(client.findArticlePosts(ARTICLE)).resolves.toMatchObject({

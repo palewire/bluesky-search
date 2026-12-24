@@ -327,7 +327,7 @@ export class BlueskySearchClient {
             const data = await this.getPage(page, signal);
             const posts = (data.posts as unknown[]).map(asRecord);
             let added = 0;
-            for (const raw of posts) {
+            for (const [index, raw] of posts.entries()) {
                 const indexed = str(raw.indexedAt);
                 if (since !== undefined && indexed) {
                     const stamp = Date.parse(indexed);
@@ -341,7 +341,12 @@ export class BlueskySearchClient {
                     added += 1;
                 }
                 if (seen.size >= maxPosts) {
-                    return posts.length >= PAGE_SIZE - 1 || Boolean(str(data.cursor));
+                    // Posts left on this page count as more, even when the page is short.
+                    return (
+                        index < posts.length - 1 ||
+                        posts.length >= PAGE_SIZE - 1 ||
+                        Boolean(str(data.cursor))
+                    );
                 }
             }
             if (byTime) {
