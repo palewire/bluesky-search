@@ -85,3 +85,18 @@ jobs:
       source_repo: ${{ github.repository }}
       source_commit: ${{ github.event.pull_request.head.sha || github.sha }}
       source_ref: ${{ github.head_ref || github.ref_name }}
+
+  # The one check that branch rules require. It runs even when earlier jobs
+  # fail, and passes only if every one of them passed.
+  ci-ok:
+    name: ci-ok
+    runs-on: ubuntu-latest
+    needs: [check, pack, publish-dry-run]
+    if: always()
+    steps:
+      - name: Require every job to pass
+        if: >-
+          contains(needs.*.result, 'failure') ||
+          contains(needs.*.result, 'cancelled') ||
+          contains(needs.*.result, 'skipped')
+        run: exit 1
